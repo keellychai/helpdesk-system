@@ -53,7 +53,7 @@ export default function TicketManagement() {
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/30">
-                  {['Ticket ID', 'Subject', 'Department', 'Priority', 'Status', 'Assigned To', 'Updated', 'Actions'].map((h) => (
+                  {['Ticket #', 'Subject', 'Department', 'Priority', 'Status', 'Assigned To', 'Updated', 'Actions'].map((h) => (
                     <th key={h} className="text-left py-3 px-4 text-xs font-medium text-slate-400 uppercase tracking-wider">{h}</th>
                   ))}
                 </tr>
@@ -61,7 +61,7 @@ export default function TicketManagement() {
               <tbody>
                 {filtered.map((ticket) => (
                   <tr key={ticket.id} className="border-b border-slate-50 dark:border-slate-800/50 hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors">
-                    <td className="py-3 px-4 font-mono text-primary-600">{ticket.id}</td>
+                    <td className="py-3 px-4 font-mono text-primary-600 text-xs">{ticket.ticketNumber || ticket.id}</td>
                     <td className="py-3 px-4 max-w-[200px] truncate">{ticket.subject}</td>
                     <td className="py-3 px-4 text-slate-500">{DEPARTMENTS.find((d) => d.id === ticket.department)?.name}</td>
                     <td className="py-3 px-4"><PriorityBadge priority={ticket.priority} /></td>

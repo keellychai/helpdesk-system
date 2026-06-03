@@ -71,7 +71,7 @@ export default function Dashboard() {
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b border-slate-100 dark:border-slate-800">
-                  {['Ticket ID', 'Subject', 'Department', 'Priority', 'Status', 'Last Updated'].map((h) => (
+                  {['Ticket #', 'Subject', 'Department', 'Priority', 'Status', 'Last Updated'].map((h) => (
                     <th key={h} className="text-left py-3 px-2 text-xs font-medium text-slate-400 uppercase tracking-wider">{h}</th>
                   ))}
                 </tr>
@@ -82,8 +82,8 @@ export default function Dashboard() {
                   return (
                     <tr key={ticket.id} className="border-b border-slate-50 dark:border-slate-800/50 hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors">
                       <td className="py-3 px-2">
-                        <Link to={`/dashboard/tickets/${ticket.id}`} className="text-primary-600 font-medium hover:underline">
-                          {ticket.id}
+                        <Link to={`/dashboard/tickets/${ticket.id}`} className="text-primary-600 font-medium hover:underline font-mono text-xs">
+                          {ticket.ticketNumber || ticket.id}
                         </Link>
                       </td>
                       <td className="py-3 px-2 text-slate-700 dark:text-slate-300 max-w-[200px] truncate">{ticket.subject}</td>

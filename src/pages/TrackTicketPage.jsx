@@ -50,12 +50,12 @@ export default function TrackTicketPage() {
         <Card className="mb-8">
           <CardBody>
             <form onSubmit={handleSearch} className="space-y-4">
-              <Input label="Ticket ID" icon={Ticket} placeholder="TKT-2025-0142" value={ticketId} onChange={(e) => setTicketId(e.target.value)} />
+              <Input label="Ticket Number" icon={Ticket} placeholder="UNI-2026-000142" value={ticketId} onChange={(e) => setTicketId(e.target.value)} />
               <Input label="Student Email" type="email" icon={Mail} placeholder="you@student.university.edu" value={email} onChange={(e) => setEmail(e.target.value)} />
               <Button type="submit" className="w-full" icon={Search}>Track Ticket</Button>
             </form>
             <p className="text-xs text-slate-400 mt-4 text-center">
-              Try: TKT-2025-0142 / sarah.mitchell@student.university.edu
+              Try: UNI-2026-000142 / sarah.mitchell@student.university.edu
             </p>
           </CardBody>
         </Card>
@@ -72,7 +72,9 @@ export default function TrackTicketPage() {
               <CardBody>
                 <div className="flex flex-wrap items-start justify-between gap-4 mb-6">
                   <div>
-                    <p className="text-sm text-slate-400 mb-1">{result.id}</p>
+                    <span className="inline-block text-xs font-mono px-2 py-0.5 rounded-md bg-primary-50 dark:bg-primary-950/40 text-primary-700 dark:text-primary-300 mb-2">
+                      {result.ticketNumber || result.id}
+                    </span>
                     <h2 className="text-xl font-semibold text-slate-900 dark:text-white font-display">{result.subject}</h2>
                   </div>
                   <div className="flex gap-2">

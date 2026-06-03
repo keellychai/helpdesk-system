@@ -18,9 +18,43 @@ export const STATUSES = [
   { id: 'open', label: 'Open', color: 'bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300' },
   { id: 'in_progress', label: 'In Progress', color: 'bg-indigo-100 text-indigo-700 dark:bg-indigo-900/40 dark:text-indigo-300' },
   { id: 'pending', label: 'Pending', color: 'bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300' },
+  { id: 'awaiting_confirmation', label: 'Awaiting Student Confirmation', color: 'bg-fuchsia-100 text-fuchsia-700 dark:bg-fuchsia-900/40 dark:text-fuchsia-300 ring-1 ring-fuchsia-200/60 dark:ring-fuchsia-700/40' },
   { id: 'resolved', label: 'Resolved', color: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300' },
   { id: 'closed', label: 'Closed', color: 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400' },
 ]
+
+export const ACTIVITY_STAGES = {
+  investigation: {
+    label: 'Investigation',
+    color: 'text-sky-700 dark:text-sky-300',
+    bg: 'bg-sky-100 dark:bg-sky-900/40',
+    ring: 'ring-sky-200 dark:ring-sky-800',
+    dot: 'bg-sky-500',
+  },
+  resolution: {
+    label: 'Resolution',
+    color: 'text-violet-700 dark:text-violet-300',
+    bg: 'bg-violet-100 dark:bg-violet-900/40',
+    ring: 'ring-violet-200 dark:ring-violet-800',
+    dot: 'bg-violet-500',
+  },
+  communication: {
+    label: 'Communication',
+    color: 'text-amber-700 dark:text-amber-300',
+    bg: 'bg-amber-100 dark:bg-amber-900/40',
+    ring: 'ring-amber-200 dark:ring-amber-800',
+    dot: 'bg-amber-500',
+  },
+  closure: {
+    label: 'Closure',
+    color: 'text-emerald-700 dark:text-emerald-300',
+    bg: 'bg-emerald-100 dark:bg-emerald-900/40',
+    ring: 'ring-emerald-200 dark:ring-emerald-800',
+    dot: 'bg-emerald-500',
+  },
+}
+
+export const TICKET_NUMBER_PREFIX = 'UNI-2026'
 
 export const FACULTIES = [
   'Faculty of Engineering',
