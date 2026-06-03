@@ -8,11 +8,14 @@ export const DEPARTMENTS = [
 ]
 
 export const PRIORITIES = [
+  { id: 'unassigned', label: 'Awaiting Assessment', color: 'bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400 ring-1 ring-slate-200/70 dark:ring-slate-700' },
   { id: 'low', label: 'Low', color: 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300' },
   { id: 'medium', label: 'Medium', color: 'bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300' },
   { id: 'high', label: 'High', color: 'bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300' },
-  { id: 'urgent', label: 'Urgent', color: 'bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-300' },
+  { id: 'urgent', label: 'Critical', color: 'bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-300' },
 ]
+
+export const ASSIGNABLE_PRIORITIES = ['low', 'medium', 'high', 'urgent']
 
 export const STATUSES = [
   { id: 'open', label: 'Open', color: 'bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300' },

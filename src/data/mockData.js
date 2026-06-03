@@ -125,7 +125,7 @@ export const tickets = [
     ticketNumber: 'UNI-2026-000135',
     subject: 'Tuition payment not reflected in student portal',
     department: 'finance',
-    priority: 'urgent',
+    priority: 'unassigned',
     status: 'open',
     createdAt: '2026-05-26T11:00:00',
     updatedAt: '2026-05-26T11:00:00',

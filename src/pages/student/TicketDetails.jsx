@@ -29,7 +29,7 @@ import ResolutionConfirmation from '../../components/ui/ResolutionConfirmation'
 import { useAuth } from '../../context/AuthContext'
 import { useNotification } from '../../context/NotificationContext'
 import { tickets } from '../../data/mockData'
-import { DEPARTMENTS } from '../../utils/constants'
+import { ASSIGNABLE_PRIORITIES, DEPARTMENTS, PRIORITIES } from '../../utils/constants'
 import { cn } from '../../utils/cn'
 
 export default function TicketDetails() {
@@ -138,6 +138,41 @@ export default function TicketDetails() {
       ],
     }))
     addToast({ title: 'Ticket Reopened', message: 'The department has been notified to continue working.', type: 'info' })
+  }
+
+  const handleAssignPriority = (nextPriority) => {
+    if (!nextPriority || nextPriority === ticket.priority) return
+    const prev = ticket.priority
+    const prevLabel = PRIORITIES.find((p) => p.id === prev)?.label || 'Unassigned'
+    const nextLabel = PRIORITIES.find((p) => p.id === nextPriority)?.label || nextPriority
+
+    const rank = { unassigned: 0, low: 1, medium: 2, high: 3, urgent: 4 }
+    const isEscalated = rank[nextPriority] > rank[prev]
+    let action
+    if (prev === 'unassigned') action = `Priority assigned: ${nextLabel}`
+    else if (nextPriority === 'urgent' && isEscalated) action = `Priority escalated to ${nextLabel}`
+    else if (isEscalated) action = `Priority updated from ${prevLabel} to ${nextLabel}`
+    else action = `Priority downgraded from ${prevLabel} to ${nextLabel}`
+
+    setTicket((t) => ({
+      ...t,
+      priority: nextPriority,
+      activityLog: [
+        ...t.activityLog,
+        {
+          id: t.activityLog.length + 1,
+          stage: 'investigation',
+          action,
+          detail: `Assessed by ${user?.name || 'Support Staff'}.`,
+          user: user?.name || 'Support Staff',
+          role: user?.role === 'admin' ? 'Admin' : 'Support Officer',
+          avatar: user?.avatar,
+          department: dept?.name || 'Helpdesk',
+          time: new Date().toISOString(),
+        },
+      ],
+    }))
+    addToast({ title: 'Priority updated', message: action, type: 'info' })
   }
 
   const handleReopen = () => {
@@ -450,6 +485,45 @@ export default function TicketDetails() {
               )}
             </CardBody>
           </Card>
+
+          {isAdmin && (
+            <Card>
+              <CardBody>
+                <div className="flex items-center justify-between mb-4">
+                  <CardTitle>Priority Assessment</CardTitle>
+                  <span className="px-2 py-0.5 rounded-full text-[10px] font-medium bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300 uppercase tracking-wider">Staff</span>
+                </div>
+                <div className="flex items-center justify-between mb-3">
+                  <span className="text-xs text-slate-400">Current</span>
+                  <PriorityBadge priority={ticket.priority} />
+                </div>
+                <div className="grid grid-cols-2 gap-2">
+                  {ASSIGNABLE_PRIORITIES.map((id) => {
+                    const p = PRIORITIES.find((x) => x.id === id)
+                    const active = ticket.priority === id
+                    return (
+                      <button
+                        key={id}
+                        type="button"
+                        onClick={() => handleAssignPriority(id)}
+                        className={cn(
+                          'px-3 py-2 rounded-lg text-xs font-medium border transition-colors',
+                          active
+                            ? 'border-primary-800 bg-primary-50 dark:bg-primary-950/30 text-primary-800 dark:text-primary-300'
+                            : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'
+                        )}
+                      >
+                        {p?.label}
+                      </button>
+                    )
+                  })}
+                </div>
+                <p className="text-[11px] text-slate-400 mt-3 leading-relaxed">
+                  Priority is assessed by staff based on urgency and impact. Changes are recorded in the activity log.
+                </p>
+              </CardBody>
+            </Card>
+          )}
         </div>
       </div>
     </div>

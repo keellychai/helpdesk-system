@@ -7,6 +7,8 @@ import {
   Copy,
   GraduationCap,
   IdCard,
+  Info,
+  Lock,
   Mail,
   ShieldCheck,
   Sparkles,
@@ -27,7 +29,7 @@ import Stepper from '../../components/ui/Stepper'
 import { useAuth } from '../../context/AuthContext'
 import { useNotification } from '../../context/NotificationContext'
 import { currentUser } from '../../data/mockData'
-import { DEPARTMENTS, PRIORITIES, TICKET_NUMBER_PREFIX } from '../../utils/constants'
+import { DEPARTMENTS, TICKET_NUMBER_PREFIX } from '../../utils/constants'
 import { cn } from '../../utils/cn'
 
 const steps = [
@@ -54,7 +56,7 @@ export default function SubmitTicket() {
   const [copied, setCopied] = useState(false)
   const [ticketNumber, setTicketNumber] = useState('')
   const [form, setForm] = useState({
-    title: '', department: '', priority: 'medium', description: '',
+    title: '', department: '', priority: 'unassigned', description: '',
   })
   const { addToast } = useNotification()
   const navigate = useNavigate()
@@ -139,23 +141,32 @@ export default function SubmitTicket() {
                       options={[{ value: '', label: 'Select department' }, ...DEPARTMENTS.map((d) => ({ value: d.id, label: d.name }))]}
                     />
                     <div>
-                      <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">Priority</label>
-                      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                        {PRIORITIES.map((p) => (
-                          <button
-                            key={p.id}
-                            type="button"
-                            onClick={() => setForm({ ...form, priority: p.id })}
-                            className={`px-4 py-2.5 rounded-xl text-sm font-medium border-2 transition-all ${
-                              form.priority === p.id
-                                ? 'border-primary-800 bg-primary-50 dark:bg-primary-950/30 text-primary-800'
-                                : 'border-slate-200 dark:border-slate-700 hover:border-slate-300'
-                            }`}
-                          >
-                            {p.label}
-                          </button>
-                        ))}
+                      <div className="flex items-center justify-between mb-2">
+                        <label className="block text-sm font-medium text-slate-700 dark:text-slate-300">Priority</label>
+                        <span className="inline-flex items-center gap-1 text-[10px] uppercase tracking-wider text-slate-400">
+                          <Lock className="h-3 w-3" /> Read-only
+                        </span>
                       </div>
+                      <div
+                        aria-disabled="true"
+                        aria-describedby="priority-helper"
+                        className="flex items-center justify-between gap-3 px-4 py-3 rounded-xl border-2 border-dashed border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/40 opacity-90 cursor-not-allowed select-none"
+                      >
+                        <div className="flex items-center gap-2.5 min-w-0">
+                          <span className="h-8 w-8 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 flex items-center justify-center shrink-0">
+                            <Lock className="h-4 w-4 text-slate-400" />
+                          </span>
+                          <div className="min-w-0">
+                            <p className="text-sm font-medium text-slate-600 dark:text-slate-300 truncate">Assigned by Support Staff</p>
+                            <p className="text-xs text-slate-400">Default: Awaiting Assessment</p>
+                          </div>
+                        </div>
+                        <PriorityBadge priority="unassigned" />
+                      </div>
+                      <p id="priority-helper" className="mt-2 flex items-start gap-1.5 text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                        <Info className="h-3.5 w-3.5 mt-0.5 shrink-0 text-slate-400" />
+                        Ticket priority is determined by the assigned department after reviewing your request.
+                      </p>
                     </div>
                   </div>
                 )}
